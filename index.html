@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hellas Odyssey | สื่อการเรียนรู้อารยธรรมกรีกโบราณเชิงปฏิสัมพันธ์</title>
+    <meta name="description" content="นวัตกรรมสื่อการเรียนรู้ประวัติศาสตร์อารยธรรมกรีกโบราณเชิงปฏิสัมพันธ์ กลุ่มที่ 5 วิชาประวัติศาสตร์ (ส32102) โรงเรียนมัธยมศึกษาตอนปลาย">
+    
+    <!-- Google Fonts: Cinzel for Greek aesthetic, Kanit and Sarabun for Thai readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800;900&family=Kanit:wght@200;300;400;500;600;700&family=Sarabun:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Google Material Icons for modern UI -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Music/Ambient Sound Control (Optional but premium) -->
+    <div class="audio-control-container" id="audio-control">
+        <button class="audio-btn" id="audio-toggle-btn" title="เปิด/ปิดเพลงบรรยากาศ">
+            <span class="material-icons-round">music_off</span>
+        </button>
+        <span class="audio-status">เพลงพิณโบราณ</span>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <span class="greek-symbol">Ω</span>
+                <span class="logo-text">HELLAS <span class="gold-text">ODYSSEY</span></span>
+            </a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+                <span class="material-icons-round">menu</span>
+            </button>
+            <nav class="nav-menu" id="nav-menu">
+                <ul>
+                    <li><a href="#home" class="nav-link active">หน้าแรก</a></li>
+                    <li><a href="#map-timeline" class="nav-link">ดินแดนและยุคสมัย</a></li>
+                    <li><a href="#olympus" class="nav-link">ทวยเทพโอลิมปัส</a></li>
+                    <li><a href="#agora" class="nav-link">สภานักปราชญ์</a></li>
+                    <li><a href="#temple-builder" class="nav-link">วิหารสถาปัตยกรรม</a></li>
+                    <li><a href="#quiz" class="nav-link">เกมนครปัญญา</a></li>
+                    <li><a href="#presentation" class="nav-link presentation-badge">คู่มือนำเสนอ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main>
+        <!-- Section 1: Hero Landing Page -->
+        <section id="home" class="hero-section active-tab-content">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="badge">นวัตกรรมสื่อการเรียนรู้ยุคดิจิทัล (F1)</div>
+                <h1 class="hero-title">HELLAS ODYSSEY</h1>
+                <p class="hero-subtitle">เปิดประตูสู่อารยธรรมกรีกโบราณ แหล่งกำเนิดปรัชญา ประชาธิปไตย และกีฬาโอลิมปิก ผ่านสื่อนวัตกรรมเชิงปฏิสัมพันธ์</p>
+                <div class="hero-meta">
+                    <span class="meta-item"><span class="material-icons-round">group</span> กลุ่มที่ 5 (เลขที่ 21-25) ม.5</span>
+                    <span class="meta-item"><span class="material-icons-round">subject</span> วิชาประวัติศาสตร์ (ส32102)</span>
+                </div>
+                <div class="hero-actions">
+                    <a href="#map-timeline" class="btn btn-primary btn-explore">เริ่มต้นการเดินทาง <span class="material-icons-round">explore</span></a>
+                    <a href="#presentation" class="btn btn-secondary">คู่มือส่งงาน & นำเสนอ <span class="material-icons-round">presentation_chart</span></a>
+                </div>
+            </div>
+            <div class="meander-border"></div>
+        </section>
+
+        <!-- Section 2: Interactive Map & Timeline -->
+        <section id="map-timeline" class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">ภูมิศาสตร์และประวัติศาสตร์กาลเวลา</h2>
+                <p class="section-desc">สำรวจที่ตั้งทางภูมิศาสตร์ของนครรัฐกรีกโบราณที่กระจัดกระจายอยู่ตามทะเลอีเจียน และเดินทางผ่านช่วงเวลากำเนิดและล่มสลายของอารยธรรม</p>
+            </div>
+            
+            <div class="dual-layout">
+                <!-- Interactive Map Area -->
+                <div class="card map-card">
+                    <div class="card-header">
+                        <h3><span class="material-icons-round">map</span> แผนที่นครรัฐกรีกที่สำคัญ</h3>
+                        <p class="card-subtitle">คลิกที่จุดในแผนที่เพื่อเรียนรู้ข้อมูลเชิงลึกของนครรัฐนั้นๆ</p>
+                    </div>
+                    <div class="map-wrapper">
+                        <!-- Custom Stylized Interactive SVG Map -->
+                        <svg viewBox="0 0 600 450" class="greek-svg-map">
+                            <!-- Background sea pattern -->
+                            <rect width="100%" height="100%" fill="#0A1E3F" />
+                            
+                            <!-- Land mass (Stylized abstract polygons for Greek peninsula and islands) -->
+                            <!-- Peloponnese -->
+                            <path d="M 100,280 L 120,260 L 150,260 L 180,290 L 190,320 L 160,350 L 130,360 L 110,340 Z" fill="#2E4C6D" stroke="#4A6E95" stroke-width="2"/>
+                            <!-- Attica & Central Greece -->
+                            <path d="M 90,160 L 140,150 L 220,180 L 240,220 L 200,240 L 160,250 L 120,240 L 80,210 Z" fill="#2E4C6D" stroke="#4A6E95" stroke-width="2"/>
+                            <!-- Thessaly & Epirus -->
+                            <path d="M 60,60 L 130,50 L 180,80 L 170,140 L 140,150 L 90,160 Z" fill="#2E4C6D" stroke="#4A6E95" stroke-width="2"/>
+                            <!-- Macedonia & Thrace -->
+                            <path d="M 130,50 L 250,30 L 320,40 L 350,80 L 280,100 L 220,90 L 180,80 Z" fill="#2D4566" stroke="#4A6E95" stroke-width="2"/>
+                            <!-- Peloponnese branches details -->
+                            <path d="M 160,350 L 180,380 L 200,370 L 190,320 Z" fill="#2E4C6D" stroke="#4A6E95" stroke-width="2"/>
+                            <!-- Crete Island -->
+                            <path d="M 250,400 L 400,410 L 390,430 L 240,420 Z" fill="#2A405C" stroke="#4A6E95" stroke-width="2"/>
+                            <!-- Asia Minor coast -->
+                            <path d="M 450,80 L 550,60 L 580,250 L 520,320 L 480,280 L 470,180 Z" fill="#253A54" stroke="#4A6E95" stroke-width="2"/>
+                            
+                            <!-- Islands -->
+                            <circle cx="280" cy="220" r="10" fill="#2A405C" stroke="#4A6E95" stroke-width="1.5"/>
+                            <circle cx="320" cy="200" r="8" fill="#2A405C" stroke="#4A6E95" stroke-width="1.5"/>
+                            <circle cx="340" cy="250" r="12" fill="#2A405C" stroke="#4A6E95" stroke-width="1.5"/>
+                            <circle cx="380" cy="290" r="9" fill="#2A405C" stroke="#4A6E95" stroke-width="1.5"/>
+                            <circle cx="250" cy="260" r="8" fill="#2A405C" stroke="#4A6E95" stroke-width="1.5"/>
+                            <circle cx="210" cy="290" r="7" fill="#2A405C" stroke="#4A6E95" stroke-width="1.5"/>
+                            
+                            <!-- City State Map Markers -->
+                            <!-- Athens -->
+                            <g class="map-marker" id="marker-athens" onclick="showCityInfo('athens')">
+                                <circle cx="210" cy="210" r="15" class="marker-pulse" />
+                                <circle cx="210" cy="210" r="6" fill="#D4AF37" />
+                                <text x="210" y="190" text-anchor="middle" class="map-label">เอเธนส์</text>
+                            </g>
+                            <!-- Sparta -->
+                            <g class="map-marker" id="marker-sparta" onclick="showCityInfo('sparta')">
+                                <circle cx="150" cy="320" r="15" class="marker-pulse" />
+                                <circle cx="150" cy="320" r="6" fill="#D4AF37" />
+                                <text x="150" y="300" text-anchor="middle" class="map-label">สปาร์ตา</text>
+                            </g>
+                            <!-- Olympia -->
+                            <g class="map-marker" id="marker-olympia" onclick="showCityInfo('olympia')">
+                                <circle cx="120" cy="280" r="15" class="marker-pulse" />
+                                <circle cx="120" cy="280" r="6" fill="#D4AF37" />
+                                <text x="120" y="260" text-anchor="middle" class="map-label">โอลิมเปีย</text>
+                            </g>
+                            <!-- Troy -->
+                            <g class="map-marker" id="marker-troy" onclick="showCityInfo('troy')">
+                                <circle cx="430" cy="110" r="15" class="marker-pulse" />
+                                <circle cx="430" cy="110" r="6" fill="#D4AF37" />
+                                <text x="430" y="90" text-anchor="middle" class="map-label">ทรอย</text>
+                            </g>
+                            <!-- Cnossus (Crete) -->
+                            <g class="map-marker" id="marker-crete" onclick="showCityInfo('crete')">
+                                <circle cx="320" cy="415" r="15" class="marker-pulse" />
+                                <circle cx="320" cy="415" r="6" fill="#D4AF37" />
+                                <text x="320" y="395" text-anchor="middle" class="map-label">ครีต (ไมนวน)</text>
+                            </g>
+                        </svg>
+                    </div>
+                    <!-- City Details Box -->
+                    <div class="city-details" id="city-details-box">
+                        <div class="select-hint">
+                            <span class="material-icons-round">ads_click</span>
+                            <p>โปรดคลิกเลือกนครรัฐบนแผนที่เพื่ออ่านรายละเอียดเชิงลึก</p>
+                        </div>
+                        <div class="city-content hidden" id="city-content">
+                            <h4 id="city-title" class="gold-text">ชื่อนครรัฐ</h4>
+                            <div class="city-info-grid">
+                                <div>
+                                    <h5>ลักษณะเฉพาะ:</h5>
+                                    <p id="city-type">ประเภทนครรัฐ</p>
+                                </div>
+                                <div>
+                                    <h5>มรดกที่ทิ้งไว้:</h5>
+                                    <p id="city-legacy">มรดกสำคัญ</p>
+                                </div>
+                            </div>
+                            <h5>รายละเอียดประวัติศาสตร์:</h5>
+                            <p id="city-desc">ข้อมูลของนครรัฐ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Area -->
+                <div class="card timeline-card">
+                    <div class="card-header">
+                        <h3><span class="material-icons-round">timeline</span> เส้นเวลาอารยธรรม (Timeline)</h3>
+                        <p class="card-subtitle">เลือกยุคสมัยเพื่อเจาะลึกพัฒนาการในแต่ละช่วงเวลา</p>
+                    </div>
+                    <div class="timeline-nav">
+                        <button class="t-nav-btn active" onclick="showTimelineEra(1)">ไมนวน & ไมซีนี</button>
+                        <button class="t-nav-btn" onclick="showTimelineEra(2)">ยุคมืด</button>
+                        <button class="t-nav-btn" onclick="showTimelineEra(3)">อาร์เคอิก</button>
+                        <button class="t-nav-btn" onclick="showTimelineEra(4)">คลาสสิก</button>
+                        <button class="t-nav-btn" onclick="showTimelineEra(5)">เฮลเลนิสติก</button>
+                    </div>
+                    <div class="timeline-content-area">
+                        <div id="era-content" class="era-content-box">
+                            <!-- Dynamic Content Loaded by JS -->
+                            <div class="era-header">
+                                <span class="era-time gold-text" id="era-years">3000 - 1100 ปีก่อน ค.ศ.</span>
+                                <h4 id="era-title">ยุคอารยธรรมแรกเริ่ม: ไมนวนและไมซีนี</h4>
+                            </div>
+                            <p id="era-desc" class="era-text">ไมนวนเกิดบนเกาะครีต มีความเชี่ยวชาญการเดินเรือและการค้า วังคนอสซัสมีระบบระบายน้ำยอดเยี่ยม ต่อมาไมซีนีบนแผ่นดินใหญ่กรีกที่รบเก่งได้ขึ้นมามีอำนาจแทน เป็นยุคสงครามทรอยตามตำนานมหากาพย์โฮเมอร์</p>
+                            <div class="era-highlights" id="era-highlights-list">
+                                <h5>เหตุการณ์สำคัญ:</h5>
+                                <ul>
+                                    <li>กำเนิดอักษรลิเนียร์เอ (Linear A) และบี (Linear B)</li>
+                                    <li>สงครามเมืองทรอย (Trojan War)</li>
+                                    <li>การล่มสลายจากภัยธรรมชาติและผู้รุกราน</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Greek Gods (Olympus) -->
+        <section id="olympus" class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">เทพปกรณัมกรีกและทวยเทพแห่งโอลิมปัส</h2>
+                <p class="section-desc">ชาวกรีกนับถือเทพเจ้าหลายองค์ที่มีอารมณ์ความรู้สึกคล้ายมนุษย์ เทพเจ้าปกปักษ์ดูแลนครรัฐและมีอิทธิพลต่อวรรณกรรมและทัศนคติ</p>
+            </div>
+
+            <!-- Gods Grid -->
+            <div class="gods-grid">
+                <!-- Zeus -->
+                <div class="god-card" onclick="openGodModal('zeus')">
+                    <div class="god-img-placeholder" style="background: linear-gradient(135deg, #2A3E5C, #0F172A)">⚡</div>
+                    <div class="god-card-info">
+                        <span class="god-title-en">ZEUS</span>
+                        <h3 class="god-title-th">ซุส</h3>
+                        <p class="god-role">ราชาแห่งทวยเทพและผู้ปกครองท้องฟ้า</p>
+                    </div>
+                </div>
+                <!-- Poseidon -->
+                <div class="god-card" onclick="openGodModal('poseidon')">
+                    <div class="god-img-placeholder" style="background: linear-gradient(135deg, #1D4ED8, #0F172A)">🔱</div>
+                    <div class="god-card-info">
+                        <span class="god-title-en">POSEIDON</span>
+                        <h3 class="god-title-th">โพไซดอน</h3>
+                        <p class="god-role">เทพเจ้าแห่งมหาสมุทร พายุ และแผ่นดินไหว</p>
+                    </div>
+                </div>
+                <!-- Athena -->
+                <div class="god-card" onclick="openGodModal('athena')">
+                    <div class="god-img-placeholder" style="background: linear-gradient(135deg, #C5A059, #0F172A)">🦉</div>
+                    <div class="god-card-info">
+                        <span class="god-title-en">ATHENA</span>
+                        <h3 class="god-title-th">อะธีนา</h3>
+                        <p class="god-role">เทพีแห่งสติปัญญา สงครามเชิงยุทธวิธี และงานฝีมือ</p>
+                    </div>
+                </div>
+                <!-- Apollo -->
+                <div class="god-card" onclick="openGodModal('apollo')">
+                    <div class="god-img-placeholder" style="background: linear-gradient(135deg, #F59E0B, #0F172A)">☀️</div>
+                    <div class="god-card-info">
+                        <span class="god-title-en">APOLLO</span>
+                        <h3 class="god-title-th">อะพอลโล</h3>
+                        <p class="god-role">เทพแห่งแสงอาทิตย์ ดนตรี ศิลปะ และการทำนาย</p>
+                    </div>
+                </div>
+                <!-- Artemis -->
+                <div class="god-card" onclick="openGodModal('artemis')">
+                    <div class="god-img-placeholder" style="background: linear-gradient(135deg, #10B981, #0F172A)">🏹</div>
+                    <div class="god-card-info">
+                        <span class="god-title-en">ARTEMIS</span>
+                        <h3 class="god-title-th">อาร์เทมิส</h3>
+                        <p class="god-role">เทพีแห่งการล่าสัตว์ ป่าเขา พระจันทร์ และหญิงสาว</p>
+                    </div>
+                </div>
+                <!-- Ares -->
+                <div class="god-card" onclick="openGodModal('ares')">
+                    <div class="god-img-placeholder" style="background: linear-gradient(135deg, #DC2626, #0F172A)">🛡️</div>
+                    <div class="god-card-info">
+                        <span class="god-title-en">ARES</span>
+                        <h3 class="god-title-th">แอรีส</h3>
+                        <p class="god-role">เทพแห่งสงคราม ความป่าเถื่อน และความรุนแรง</p>
+                    </div>
+                </div>
+                <!-- Aphrodite -->
+                <div class="god-card" onclick="openGodModal('aphrodite')">
+                    <div class="god-img-placeholder" style="background: linear-gradient(135deg, #EC4899, #0F172A)">🌹</div>
+                    <div class="god-card-info">
+                        <span class="god-title-en">APHRODITE</span>
+                        <h3 class="god-title-th">อโฟรไดท์</h3>
+                        <p class="god-role">เทพีแห่งความงาม ความรัก และความปรารถนา</p>
+                    </div>
+                </div>
+                <!-- Hades -->
+                <div class="god-card" onclick="openGodModal('hades')">
+                    <div class="god-img-placeholder" style="background: linear-gradient(135deg, #4B5563, #0F172A)">💀</div>
+                    <div class="god-card-info">
+                        <span class="god-title-en">HADES</span>
+                        <h3 class="god-title-th">เฮดีส</h3>
+                        <p class="god-role">เทพเจ้าแห่งยมโลก คนตาย และขุมทรัพย์ใต้ดิน</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-footer-note">
+                <p>นอกจากเทพ 8 องค์ข้างต้นนี้แล้ว ยังมีเทพโอลิมเปียนสำคัญอื่น เช่น เฮรา (สตรีและการแต่งงาน), เฮอร์มีส (เทพแห่งการสื่อสารและการเดินทาง), เฮเฟสตัส (เทพแห่งช่างตีเหล็ก), ไดโอนีซัส (เทพแห่งไวน์และการละคร)</p>
+            </div>
+        </section>
+
+        <!-- God Detail Modal -->
+        <div class="modal-overlay hidden" id="god-modal">
+            <div class="modal-card">
+                <button class="modal-close" id="modal-close-btn">&times;</button>
+                <div class="modal-body">
+                    <div class="modal-sidebar" id="modal-sidebar-theme">
+                        <div class="modal-avatar" id="modal-god-icon">⚡</div>
+                        <h3 id="modal-god-title-th" class="gold-text">ชื่อเทพ</h3>
+                        <span id="modal-god-title-en">English Name</span>
+                    </div>
+                    <div class="modal-info">
+                        <div class="info-block">
+                            <span class="label">ฐานะ/ตำแหน่ง:</span>
+                            <p id="modal-god-role">ตำแหน่ง</p>
+                        </div>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <span class="label">สัญลักษณ์ประจำตัว:</span>
+                                <p id="modal-god-symbols">สายฟ้า, นกอินทรี</p>
+                            </div>
+                            <div class="info-block">
+                                <span class="label">สถานที่บูชาหลัก:</span>
+                                <p id="modal-god-temples">โอลิมเปีย</p>
+                            </div>
+                        </div>
+                        <div class="info-block">
+                            <span class="label">เรื่องราวทางประวัติศาสตร์ / ตำนานสำคัญ:</span>
+                            <p id="modal-god-story">ประวัติตำนานและสัญลักษณ์เชิงเปรียบเทียบในสังคมกรีก</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Virtual Agora Chatbot (สภานักปราชญ์จำลอง) -->
+        <section id="agora" class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">สภานครรัฐจำลอง (Virtual Agora)</h2>
+                <p class="section-desc">ลองเปิดบทสนทนาทางปรัชญาและวิชาการกับสามนักปราชญ์ผู้ยิ่งใหญ่แห่งเอเธนส์ เพื่อเรียนรู้การคิดเชิงวิเคราะห์แบบกรีกโบราณ</p>
+            </div>
+
+            <div class="agora-layout">
+                <!-- Philosophers Selector -->
+                <div class="philosopher-selector">
+                    <div class="philo-option active" data-philo="socrates" onclick="selectPhilosopher('socrates')">
+                        <div class="avatar-circle">S</div>
+                        <div class="option-details">
+                            <h4>โซเครติส (Socrates)</h4>
+                            <span class="tag">การตั้งคำถามเค้นหาความจริง (Socratic Method)</span>
+                        </div>
+                    </div>
+                    <div class="philo-option" data-philo="plato" onclick="selectPhilosopher('plato')">
+                        <div class="avatar-circle">P</div>
+                        <div class="option-details">
+                            <h4>เพลโต (Plato)</h4>
+                            <span class="tag">อุดมรัฐ (Republic) & โลกแห่งแบบ (Theory of Forms)</span>
+                        </div>
+                    </div>
+                    <div class="philo-option" data-philo="aristotle" onclick="selectPhilosopher('aristotle')">
+                        <div class="avatar-circle">A</div>
+                        <div class="option-details">
+                            <h4>อริสโตเติล (Aristotle)</h4>
+                            <span class="tag">ตรรกศาสตร์ กายวิภาคศาสตร์ และทางสายกลาง</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Box Area -->
+                <div class="chat-box card">
+                    <div class="chat-header">
+                        <div class="active-philo-profile">
+                            <div class="avatar-circle small" id="active-philo-avatar">S</div>
+                            <div>
+                                <h3 id="active-philo-name">โซเครติส</h3>
+                                <span class="status-indicator">พร้อมสนทนาปรัชญา</span>
+                            </div>
+                        </div>
+                        <button class="clear-chat-btn" onclick="clearChat()">ล้างห้องสนทนา</button>
+                    </div>
+
+                    <!-- Chat Messages Area -->
+                    <div class="chat-messages" id="chat-messages-container">
+                        <div class="message system">
+                            <p>คุณก้าวเข้าสู่ "อะโกรา" (ลานกลางเมือง) และพบกับ โซเครติส นั่งล้อมวงกับเหล่าลูกศิษย์ เขาหันมาสบตาและเชื้อเชิญคุณพูดคุย</p>
+                        </div>
+                        <div class="message philosopher">
+                            <p class="sender-name">โซเครติส</p>
+                            <div class="bubble">
+                                ยินดีต้อนรับคนแปลกหน้าเอ๋ย... ชีวิตที่ไม่ได้ผ่านการตรวจสอบนั้น ไม่คุ้มค่าที่จะอยู่ เจ้ามีสิ่งใดในใจที่อยากให้เรามาร่วมกันเค้นหาความจริงหรือไหม?
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommended Questions tags -->
+                    <div class="suggested-questions-panel">
+                        <span class="label">คำถามแนะนำ:</span>
+                        <div class="suggested-chips" id="suggested-chips-container">
+                            <!-- JS loaded dynamic question chips -->
+                            <button class="chip" onclick="askPresetQuestion('ความสุขที่แท้จริงคืออะไร?')">ความสุขที่แท้จริงคืออะไร?</button>
+                            <button class="chip" onclick="askPresetQuestion('ความยุติธรรมคืออะไร?')">ความยุติธรรมคืออะไร?</button>
+                            <button class="chip" onclick="askPresetQuestion('ประชาธิปไตยแบบเอเธนส์ดียังไง?')">ประชาธิปไตยแบบเอเธนส์ดียังไง?</button>
+                        </div>
+                    </div>
+
+                    <!-- Input Box -->
+                    <form class="chat-input-area" id="chat-input-form" onsubmit="handleChatSubmit(event)">
+                        <input type="text" id="chat-user-input" placeholder="พิมพ์ถามคำถามปรัชญาหรือความรู้กับนักปราชญ์..." required autocomplete="off">
+                        <button type="submit" class="btn btn-primary btn-send">
+                            <span class="material-icons-round">send</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Greek Column Builder (วิหารสถาปัตยกรรม) -->
+        <section id="temple-builder" class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">เครื่องจำลองสถาปัตยกรรมวิหารกรีก (Greek Temple Builder)</h2>
+                <p class="section-desc">เรียนรู้ความแตกต่างของเสากรีกโบราณ 3 แบบที่มีผลต่อสถาปัตยกรรมโลกยุคหลังอย่างลึกซึ้ง โดยการสร้างเสาจำลองด้วยตัวคุณเอง</p>
+            </div>
+
+            <div class="dual-layout">
+                <!-- Column Configuration Panel -->
+                <div class="card builder-ctrl-card">
+                    <div class="card-header">
+                        <h3><span class="material-icons-round">construction</span> ปรับแต่งแบบเสา</h3>
+                        <p class="card-subtitle">เลือกรูปแบบของเสา ลายแกน และฐานเพื่อประกอบวิหาร</p>
+                    </div>
+
+                    <div class="builder-options">
+                        <!-- Step 1: Column Capital Type -->
+                        <div class="control-group">
+                            <label class="group-label">1. หัวเสา (Capital Design)</label>
+                            <div class="radio-cards">
+                                <label class="radio-card active">
+                                    <input type="radio" name="column-style" value="doric" checked onchange="updateTemplePreview()">
+                                    <span class="radio-card-title">ดอริก (Doric)</span>
+                                    <span class="radio-card-desc">เรียบง่าย แข็งแกร่ง ดั่งบุรุษเพศ</span>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="column-style" value="ionic" onchange="updateTemplePreview()">
+                                    <span class="radio-card-title">ไอโอนิก (Ionic)</span>
+                                    <span class="radio-card-desc">ม้วนก้นหอย อ่อนช้อย ดั่งสตรีเพศ</span>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="column-style" value="corinthian" onchange="updateTemplePreview()">
+                                    <span class="radio-card-title">คอรินท์ (Corinthian)</span>
+                                    <span class="radio-card-desc">ลายใบไม้หรูหรา ซับซ้อน วิจิตร</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Temple Base / Color Theme -->
+                        <div class="control-group">
+                            <label class="group-label">2. ชนิดหินอ่อน (Marble Material)</label>
+                            <div class="marble-selector">
+                                <button class="marble-btn marble-white active" onclick="setMarbleType('white', this)" title="หินอ่อนเพนเทลิกสีขาวสะอาด"></button>
+                                <button class="marble-btn marble-cream" onclick="setMarbleType('cream', this)" title="หินอ่อนสีครีมโบราณ"></button>
+                                <button class="marble-btn marble-gold" onclick="setMarbleType('gold', this)" title="หินอ่อนประดับทองคำ"></button>
+                            </div>
+                            <span id="marble-name-label" class="marble-desc">หินอ่อนเพนเทลิกสีขาวสะอาด (Pentelic Marble)</span>
+                        </div>
+                    </div>
+
+                    <!-- Column Facts -->
+                    <div class="column-info-box" id="column-info-box">
+                        <h4 id="column-info-title" class="gold-text">เสาแบบดอริก (Doric Order)</h4>
+                        <p id="column-info-desc">เป็นเสาแบบที่เก่าแก่และเรียบง่ายที่สุด หัวเสาไม่มีลวดลายตกแต่ง เป็นแผ่นหินกลมและสี่เหลี่ยม แข็งแรงและดูทรงพลัง ไม่มีฐานตั้งตรงลงบนพื้นวิหารโดยตรง มรดกเด่นคือวิหารพาร์เธนอน (Parthenon)</p>
+                    </div>
+                </div>
+
+                <!-- Column SVG Preview Area -->
+                <div class="card builder-preview-card">
+                    <div class="preview-title">แบบจำลองเสารูปแบบที่คุณประกอบ</div>
+                    <div class="column-preview-stage" id="preview-stage">
+                        <!-- Interactive Column SVG -->
+                        <svg viewBox="0 0 300 450" class="column-svg" id="interactive-column-svg">
+                            <!-- Sky background -->
+                            <rect width="100%" height="100%" fill="none"/>
+                            
+                            <!-- Entablature (Top piece) -->
+                            <path id="svg-entablature" d="M 30,30 L 270,30 L 260,60 L 40,60 Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
+                            
+                            <!-- Pediment detail -->
+                            <polygon id="svg-pediment" points="30,30 150,5 270,30" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
+                            <polygon points="50,25 150,8 250,25" fill="#CBD5E1"/>
+                            
+                            <!-- Capital (Head of Column) -->
+                            <!-- Doric Capital (Default) -->
+                            <g id="svg-capital">
+                                <!-- Will be updated dynamically via JS, default is Doric -->
+                                <path d="M 100,90 L 200,90 L 220,70 L 80,70 Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
+                                <rect x="90" y="90" width="120" height="15" fill="#CBD5E1" stroke="#94A3B8" stroke-width="2" rx="2"/>
+                            </g>
+                            
+                            <!-- Shaft (Body of Column) -->
+                            <g id="svg-shaft">
+                                <!-- Fluted column lines -->
+                                <path d="M 110,105 L 110,380 M 130,105 L 130,380 M 150,105 L 150,380 M 170,105 L 170,380 M 190,105 L 190,380" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="2 1"/>
+                                <!-- Column sides -->
+                                <path d="M 100,105 L 105,380 L 195,380 L 200,105 Z" fill="url(#column-gradient-white)" stroke="#94A3B8" stroke-width="2"/>
+                            </g>
+                            
+                            <!-- Base (Bottom of Column) -->
+                            <g id="svg-base">
+                                <!-- Doric has no base, sits directly on stylobate, so we draw it hidden or empty by default. JS will show base for Ionic and Corinthian -->
+                            </g>
+                            
+                            <!-- Stylobate (Steps/Foundation) -->
+                            <rect x="20" y="380" width="260" height="20" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
+                            <rect x="10" y="400" width="280" height="25" fill="#CBD5E1" stroke="#94A3B8" stroke-width="2"/>
+                            
+                            <!-- Gradients definitions for marble texture -->
+                            <defs>
+                                <linearGradient id="column-gradient-white" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#E2E8F0" />
+                                    <stop offset="30%" stop-color="#FFFFFF" />
+                                    <stop offset="70%" stop-color="#F1F5F9" />
+                                    <stop offset="100%" stop-color="#94A3B8" />
+                                </linearGradient>
+                                <linearGradient id="column-gradient-cream" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#DCD4C4" />
+                                    <stop offset="30%" stop-color="#F5EFEB" />
+                                    <stop offset="70%" stop-color="#EDE6D8" />
+                                    <stop offset="100%" stop-color="#B2A997" />
+                                </linearGradient>
+                                <linearGradient id="column-gradient-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#B39343" />
+                                    <stop offset="30%" stop-color="#FCEEAC" />
+                                    <stop offset="70%" stop-color="#E5C158" />
+                                    <stop offset="100%" stop-color="#8E6F27" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Quiz (เกมนครปัญญา) -->
+        <section id="quiz" class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">เกมนครปัญญา (Greek Civilization Trivia)</h2>
+                <p class="section-desc">ทดสอบความเข้าใจที่คุณได้รับหลังจากสำรวจอารยธรรมกรีกโบราณ ตอบคำถาม 10 ข้อเพื่อเก็บคะแนนปัญญาและรับยศแห่งนครรัฐ</p>
+            </div>
+
+            <div class="quiz-wrapper">
+                <!-- Quiz Card -->
+                <div class="card quiz-card" id="quiz-main-card">
+                    <!-- Start Quiz Screen -->
+                    <div id="quiz-start-screen" class="quiz-screen">
+                        <div class="quiz-badge"><span class="material-icons-round">workspace_premium</span> สะสมยศพลเมือง</div>
+                        <h3>ยินดีต้อนรับสู่ศาลตัดสินความรู้กรีกโบราณ</h3>
+                        <p>ข้อสอบนี้ประกอบด้วยคำถามทั้งหมด 10 ข้อ วัดความรู้เกี่ยวกับภูมิศาสตร์ นครรัฐ สงคราม ปรัชญา และสถาปัตยกรรมของกรีกโบราณ</p>
+                        <ul class="quiz-rules">
+                            <li><span class="material-icons-round">check_circle</span> ตอบถูกข้อละ 1 คะแนน รวม 10 คะแนน</li>
+                            <li><span class="material-icons-round">timer</span> ไม่มีเวลากำหนด สามารถไตร่ตรองคำตอบได้อย่างรอบคอบ</li>
+                            <li><span class="material-icons-round">military_tech</span> คะแนนของคุณจะนำมาใช้ปลดล็อกยศต่างๆ เช่น ทาสติดที่ดิน, ทหารฝึกหัดสปาร์ตา, สมาชิกสภาเอเธนส์ หรือมหาปราชญ์</li>
+                        </ul>
+                        <button class="btn btn-primary btn-large" onclick="startQuiz()">เริ่มทำแบบทดสอบตอนนี้</button>
+                    </div>
+
+                    <!-- Question Screen -->
+                    <div id="quiz-question-screen" class="quiz-screen hidden">
+                        <div class="quiz-progress-bar-container">
+                            <div class="quiz-progress-fill" id="quiz-progress-bar" style="width: 10%;"></div>
+                        </div>
+                        <div class="quiz-meta-info">
+                            <span class="q-count" id="q-counter">ข้อที่ 1 จาก 10</span>
+                            <span class="q-score" id="score-counter">คะแนนปัจจุบัน: 0</span>
+                        </div>
+                        <div class="question-box">
+                            <h3 id="question-text">ข้อคำถามที่สุ่มขึ้นมาจะปรากฏตรงนี้</h3>
+                        </div>
+                        <div class="options-container" id="quiz-options-container">
+                            <!-- JS loaded option buttons -->
+                            <button class="option-btn" onclick="submitAnswer(0)">คำตอบที่ 1</button>
+                            <button class="option-btn" onclick="submitAnswer(1)">คำตอบที่ 2</button>
+                            <button class="option-btn" onclick="submitAnswer(2)">คำตอบที่ 3</button>
+                            <button class="option-btn" onclick="submitAnswer(3)">คำตอบที่ 4</button>
+                        </div>
+                        <div class="quiz-explanation-box hidden" id="quiz-feedback-box">
+                            <div class="feedback-indicator">
+                                <span class="material-icons-round" id="feedback-icon">check_circle</span>
+                                <span id="feedback-title">ถูกต้อง!</span>
+                            </div>
+                            <p id="explanation-text">คำอธิบายเพิ่มเติมเชิงวิชาการเพื่อเสริมความรู้</p>
+                            <button class="btn btn-primary" id="btn-next-question" onclick="nextQuestion()">คำถามถัดไป <span class="material-icons-round">arrow_forward</span></button>
+                        </div>
+                    </div>
+
+                    <!-- Result Screen -->
+                    <div id="quiz-result-screen" class="quiz-screen hidden">
+                        <div class="result-avatar" id="result-medal">🏆</div>
+                        <h3>ผลการประเมินความรู้</h3>
+                        <p class="score-display">คะแนนของคุณ: <span id="final-score" class="gold-text">8</span> / 10 คะแนน</p>
+                        <div class="rank-badge-box">
+                            <span class="rank-label">ยศที่คุณได้รับ:</span>
+                            <div class="rank-badge" id="rank-badge-name">นักการทูตสภาสูงแห่งเอเธนส์</div>
+                            <p class="rank-desc" id="rank-description">คุณมีความเข้าใจอารยธรรมกรีกในเกณฑ์ที่ดีเยี่ยม สมควรได้รับเกียรติจารึกชื่อในแผ่นจารึกหินอ่อนแห่งอะโกรา!</p>
+                        </div>
+                        <div class="result-actions">
+                            <button class="btn btn-primary" onclick="restartQuiz()"><span class="material-icons-round">restart_alt</span> ทดสอบอีกครั้ง</button>
+                            <a href="#presentation" class="btn btn-secondary"><span class="material-icons-round">description</span> ดูคู่มือนำเสนองาน</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Pitch Presentation Guide (คู่มือนำเสนอนวัตกรรม) -->
+        <section id="presentation" class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">คู่มือนำเสนอนวัตกรรมสื่อการเรียนรู้</h2>
+                <p class="section-desc">รวบรวมรายละเอียดนวัตกรรมที่ออกแบบมาเพื่อช่วยให้นักเรียนกลุ่มที่ 5 นำเสนอต่อครูผู้สอน ม.ภัคพล ภายในเวลา 2-3 นาทีอย่างมีประสิทธิภาพสูงสุด</p>
+            </div>
+
+            <div class="dual-layout">
+                <!-- Pitch Card -->
+                <div class="card pitch-card">
+                    <div class="card-header">
+                        <h3><span class="material-icons-round">campaign</span> แนวทางการนำเสนอหน้าชั้นเรียน (2-3 นาที)</h3>
+                        <p class="card-subtitle">มุ่งเน้นการนำเสนอคุณลักษณะของตัวนวัตกรรม ไม่ใช่การเล่าเนื้อหาประวัติศาสตร์</p>
+                    </div>
+                    
+                    <div class="pitch-steps">
+                        <div class="pitch-step-item">
+                            <span class="step-num">01</span>
+                            <div>
+                                <h4>แนะนำตัวและนวัตกรรม (เวลาแนะนำ: 45 วินาที)</h4>
+                                <p>"กลุ่มที่ 5 ขอนำเสนอนวัตกรรมสื่อการเรียนรู้ยุคดิจิทัลรูปแบบเว็บไซต์เชิงปฏิสัมพันธ์ ชื่อ <strong>HELLAS ODYSSEY</strong> เพื่อศึกษาประวัติศาสตร์อารยธรรมกรีกโบราณ โดยเน้นสร้างการเรียนรู้ด้วยตนเองผ่านกิจกรรมตอบสนองความสนใจของผู้เรียน"</p>
+                            </div>
+                        </div>
+
+                        <div class="pitch-step-item">
+                            <span class="step-num">02</span>
+                            <div>
+                                <h4>สาธิตฟังก์ชันหลักช่วยเรียนรู้ (เวลาแนะนำ: 1 นาที)</h4>
+                                <p>"สื่อนวัตกรรมของเราประกอบด้วยฟังก์ชันตอบสนองผู้ใช้ 4 ส่วนเด่นๆ คือ: 1. แผนที่โต้ตอบที่คลิกปุ๊บรู้ข้อมูลปั๊บ 2. ห้องสนทนาปัญญาประดิษฐ์จำลอง (Virtual Agora) เพื่อสนทนาตั้งคำถามประเด็นสำคัญกับนักปราชญ์ 3. โปรแกรมจำลองการประกอบหัวเสาวิหารกรีก 3 แบบ และ 4. เกมนครปัญญาเพื่อทดสอบความรู้ทันที"</p>
+                            </div>
+                        </div>
+
+                        <div class="pitch-step-item">
+                            <span class="step-num">03</span>
+                            <div>
+                                <h4>สรุปคุณประโยชน์ตามคำถามคุณครู (เวลาแนะนำ: 45 วินาที)</h4>
+                                <p>"เว็บไซต์นี้เปิดโอกาสให้ผู้เรียนไม่ได้แค่อ่านข้อมูล แต่ได้เลือกศึกษาจุดที่สนใจ ทดลองสนทนาและจำลองสถาปัตยกรรมจริง ช่วยแก้วิธีการจำแบบเดิมๆ ให้กลายเป็นความเข้าใจเชิงวิเคราะห์ที่สนุกสนานและเผยแพร่ได้ทั่วโลกทางอินเทอร์เน็ต"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assignment details and teacher Benz's contact info -->
+                <div class="card contact-card">
+                    <div class="card-header">
+                        <h3><span class="material-icons-round">task_alt</span> รายละเอียดภารกิจและช่องทางติดต่อครู</h3>
+                        <p class="card-subtitle">กำหนดการส่งและข้อมูลติดต่อเพื่อความโปร่งใสและการประสานงาน</p>
+                    </div>
+
+                    <div class="assignment-details-list">
+                        <div class="detail-row">
+                            <span class="material-icons-round text-gold">event</span>
+                            <div>
+                                <strong>กำหนดส่งงาน (เดดไลน์):</strong>
+                                <p>วันจันทร์ที่ 8 มิถุนายน พ.ศ. 2569 ก่อนเวลา 23.59 น. ทาง Google Classroom (ชิ้นงานออนไลน์)</p>
+                            </div>
+                        </div>
+                        <div class="detail-row">
+                            <span class="material-icons-round text-gold">analytics</span>
+                            <div>
+                                <strong>สัดส่วนคะแนน (รวม 10 คะแนนเต็ม):</strong>
+                                <ul>
+                                    <li>เนื้อหาและคุณภาพนวัตกรรม: 4 คะแนน</li>
+                                    <li>ความแปลกใหม่ แหวกแนว ทันสมัย: 2 คะแนน (ตัวชูโรงของเว็บแอปพลิเคชันนี้)</li>
+                                    <li>การนำเสนอนวัตกรรมหน้าชั้นเรียน: 2 คะแนน</li>
+                                    <li>การออกแบบน่าสนใจและเผยแพร่ความรู้ได้จริง: 1 คะแนน (ลิ้งค์ส่งผ่าน GitHub Pages)</li>
+                                    <li>ตรงต่อเวลาและรับผิดชอบ: 1 คะแนน</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="detail-row">
+                            <span class="material-icons-round text-gold">person</span>
+                            <div>
+                                <strong>ข้อมูลติดต่อครูผู้สอน:</strong>
+                                <p><strong>ม.ภัคพล (ครูเบนซ์)</strong> ห้องพักครู ม.5</p>
+                                <p><span class="material-icons-round text-sm text-gold">phone</span> เบอร์โทรศัพท์: <a href="tel:0992700192" class="call-link">099-270-0192</a></p>
+                                <p><span class="material-icons-round text-sm text-gold">chat</span> Line ID: <a href="#" class="call-link">benz33365</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Group Members list block -->
+            <div class="group-members-card card">
+                <h3><span class="material-icons-round">people</span> คณะผู้จัดทำ | กลุ่มที่ 5 สมาชิกเลขที่ 21-25 ชั้น ม.5</h3>
+                <div class="members-grid">
+                    <div class="member-item">
+                        <span class="member-num">21</span>
+                        <div class="member-info">
+                            <strong>นักเรียนเลขที่ 21</strong>
+                            <p>ฝ่ายข้อมูลสถาปัตยกรรมและเทวตำนาน</p>
+                        </div>
+                    </div>
+                    <div class="member-item">
+                        <span class="member-num">22</span>
+                        <div class="member-info">
+                            <strong>นักเรียนเลขที่ 22</strong>
+                            <p>ฝ่ายรวบรวมแผนที่และกาลเวลาประวัติศาสตร์</p>
+                        </div>
+                    </div>
+                    <div class="member-item">
+                        <span class="member-num">23</span>
+                        <div class="member-info">
+                            <strong>นักเรียนเลขที่ 23 (ผู้ส่งงาน)</strong>
+                            <p>ฝ่ายโปรแกรมมิ่ง พัฒนาและออกแบบหน้าเว็บ</p>
+                        </div>
+                    </div>
+                    <div class="member-item">
+                        <span class="member-num">24</span>
+                        <div class="member-info">
+                            <strong>นักเรียนเลขที่ 24</strong>
+                            <p>ฝ่ายคิดค้นคลังคำถามและตรวจสอบความถูกต้อง</p>
+                        </div>
+                    </div>
+                    <div class="member-item">
+                        <span class="member-num">25</span>
+                        <div class="member-info">
+                            <strong>นักเรียนเลขที่ 25</strong>
+                            <p>ฝ่ายเตรียมบรีฟการนำเสนอและสื่อประสานงาน</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 Hellas Odyssey Project. พัฒนาขึ้นโดยกลุ่มที่ 5 วิชาประวัติศาสตร์ ม.5 ภาคเรียนที่ 1</p>
+            <p>โรงเรียนมัธยมศึกษา | ครูผู้รับผิดชอบวิชา: ม.ภัคพล</p>
+        </div>
+    </footer>
+
+    <!-- Audio element for background harp music -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        <!-- We use an open harp-like melody source for background ambience. Since the browser blocks autoplay, it only plays upon user interaction or toggle button. -->
+    </audio>
+
+    <!-- Custom Script -->
+    <script src="app.js"></script>
+</body>
+</html>
